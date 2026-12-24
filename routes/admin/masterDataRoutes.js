@@ -7,15 +7,18 @@ import {
   createCustomer,
   updateCustomer,
   deleteCustomer,
+  deleteAllCustomers,
   getProducts,
   createProduct,
   updateProduct,
   deleteProduct,
+  deleteAllProducts,
   transferProduct,
   getSchemes,
   createScheme,
   updateScheme,
   deleteScheme,
+  deleteAllSchemes,
   uploadCustomerMaster,
   uploadProductMaster,
   uploadSchemeMaster,
@@ -75,6 +78,7 @@ router.post("/customers", createCustomer);
 router.put("/customers/:id", updateCustomer);
 
 // Delete a customer
+router.delete("/customers/all", deleteAllCustomers);
 router.delete("/customers/:id", deleteCustomer);
 
 // =====================================================
@@ -91,6 +95,7 @@ router.post("/products", createProduct);
 router.put("/products/:id", updateProduct);
 
 // Delete a product
+router.delete("/products/all", deleteAllProducts);
 router.delete("/products/:id", deleteProduct);
 
 // Transfer product to new division
@@ -99,6 +104,7 @@ router.patch("/products/transfer", transferProduct);
 router.get("/schemes", getSchemes);
 router.post("/schemes", createScheme);
 router.put("/schemes/:id", updateScheme);
+router.delete("/schemes/all", deleteAllSchemes);
 router.delete("/schemes/:id", deleteScheme);
 
 router.post("/customers/upload", upload.single("file"), uploadCustomerMaster);

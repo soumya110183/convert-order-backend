@@ -1976,6 +1976,16 @@ export const deleteCustomer = async (req, res) => {
   }
 };
 
+export const deleteAllCustomers = async (req, res) => {
+  try {
+    const result = await CustomerMaster.deleteMany({});
+    res.json({ success: true, deletedCount: result.deletedCount });
+  } catch (err) {
+    console.error("DELETE ALL CUSTOMERS FAILED:", err);
+    res.status(500).json({ error: "FAILED_TO_DELETE_ALL_CUSTOMERS" });
+  }
+};
+
 /* =====================================================
    PRODUCTS – CRUD
 ===================================================== */
@@ -2175,6 +2185,16 @@ export const deleteProduct = async (req, res) => {
   }
 };
 
+export const deleteAllProducts = async (req, res) => {
+  try {
+    const result = await ProductMaster.deleteMany({});
+    res.json({ success: true, deletedCount: result.deletedCount });
+  } catch (err) {
+    console.error("DELETE ALL PRODUCTS FAILED:", err);
+    res.status(500).json({ error: "FAILED_TO_DELETE_ALL_PRODUCTS" });
+  }
+};
+
 export const transferProduct = async (req, res) => {
   try {
     const { productCode, newDivision } = req.body;
@@ -2368,5 +2388,18 @@ export const deleteScheme = async (req, res) => {
   } catch (err) {
     console.error("DELETE SCHEME FAILED:", err);
     res.status(500).json({ error: "FAILED_TO_DELETE_SCHEME" });
+  }
+};
+
+/* =====================================================
+   DELETE ALL SCHEMES
+===================================================== */
+export const deleteAllSchemes = async (req, res) => {
+  try {
+    const result = await SchemeMaster.deleteMany({});
+    res.json({ success: true, deletedCount: result.deletedCount });
+  } catch (err) {
+    console.error("DELETE ALL SCHEMES FAILED:", err);
+    res.status(500).json({ error: "FAILED_TO_DELETE_ALL_SCHEMES" });
   }
 };
